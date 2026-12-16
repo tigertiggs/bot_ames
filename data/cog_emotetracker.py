@@ -419,10 +419,16 @@ class emotetrackerCog(commands.Cog):
 
         msg_bot_quarter1 = f"> Bottom 25% Use\nTop-most: {lower_quarter[0]['count']}\nBottom-most: {lower_quarter[-1]['count']}\n"
         msg_bot_quarter2 = "".join([i['disp'] for i in lower_quarter])
-            
-        msg_zero_use_emojis = f"> Emojis with zero use ({MAX_ZERO_USE_LENGTH if MAX_ZERO_USE_LENGTH < len(zero_use_emojis) else len(zero_use_emojis)} of {len(zero_use_emojis)} shown)\n```" + self.columize([i['name'] for i in zero_use_emojis][:MAX_ZERO_USE_LENGTH]) + '```'
+        
+        if len(zero_use_emojis) > 0:
+            msg_zero_use_emojis = f"> Emojis with zero use ({MAX_ZERO_USE_LENGTH if MAX_ZERO_USE_LENGTH < len(zero_use_emojis) else len(zero_use_emojis)} of {len(zero_use_emojis)} shown)\n```" + self.columize([i['name'] for i in zero_use_emojis][:MAX_ZERO_USE_LENGTH]) + '```'
+        else:
+            msg_zero_use_emojis = "> Emojis with zero use: None - All emotes have been used at least once"
 
-        msg_zero_use_stickers = f"> Stickers with zero use ({MAX_ZERO_USE_LENGTH if MAX_ZERO_USE_LENGTH < len(zero_use_stickers) else len(zero_use_stickers)} of {len(zero_use_stickers)} shown)\n```" + self.columize([i['name'] for i in zero_use_stickers][:MAX_ZERO_USE_LENGTH]) + '```'
+        if len(zero_use_stickers) > 0:
+            msg_zero_use_stickers = f"> Stickers with zero use ({MAX_ZERO_USE_LENGTH if MAX_ZERO_USE_LENGTH < len(zero_use_stickers) else len(zero_use_stickers)} of {len(zero_use_stickers)} shown)\n```" + self.columize([i['name'] for i in zero_use_stickers][:MAX_ZERO_USE_LENGTH]) + '```'
+        else:
+            msg_zero_use_stickers = "> Stickers with zero use: None - All stickers have been used at least once"
 
         await channel.send('# Report on *all* logged *local* records')
         await channel.send(msg_top_quarter1)
