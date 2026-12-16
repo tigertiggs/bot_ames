@@ -458,12 +458,12 @@ class emotetrackerCog(commands.Cog):
             ideal_len = max([len(i) for i in col]) + 2
             cols.append([i + ' '*(ideal_len-len(i)) for i in col])
         
-        rows = []
-        if n_cols > 1:
-            for row_items in itertools.zip_longest(*cols, fillvalue=''):
-                rows.append("".join(row_items))
-        else:
-            rows = cols
+        rows = ["".join(row) for row in itertools.zip_longest(*cols, fillvalue="")] # []
+        #if n_cols > 1:
+        #    for row_items in itertools.zip_longest(*cols, fillvalue=''):
+        #        rows.append("".join(row_items))
+        #else:
+        #    rows = cols
         
         return "\n".join(rows)
 
